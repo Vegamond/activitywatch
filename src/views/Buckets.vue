@@ -1,9 +1,9 @@
 <template lang="pug">
 div
-  h2 Buckets
+  h2 Сховища (Бази даних)
 
   b-alert(show)
-    | Are you looking to collect more data? Check out #[a(href="https://activitywatch.readthedocs.io/en/latest/watchers.html") the docs] for more watchers.
+    | Бажаєте збирати більше даних? Ознайомтеся з #[a(href="https://activitywatch.readthedocs.io/en/latest/watchers.html") документацією] щодо доступних трекерів (watchers).
 
   // By device
   b-card.mb-3(v-for="device in bucketsStore.bucketsByDevice", :key="device.hostname || device.device_id")
@@ -17,18 +17,18 @@ div
         div
           b {{ device.hostname }}
           span.small.ml-2(v-if="serverStore.info.hostname == device.hostname")
-            | (the current device)
+            | (поточний комп'ютер)
           div.small
             div(v-if="device.hostname !== device.device_id", style="color: #666")
               | ID: {{ device.id }}
             div
-              | Last updated:&nbsp;
+              | Останнє оновлення:&nbsp;
               time(:style="{'color': isRecent(device.last_updated) ? 'green' : 'inherit'}",
                    :datetime="device.last_updated",
                    :title="device.last_updated")
                 | {{ device.last_updated | friendlytime }}
             div
-              | First seen:&nbsp;
+              | Вперше в мережі:&nbsp;
               time(:datetime="device.first_seen",
                    :title="device.first_seen")
                 | {{ device.first_seen | friendlytime }}
@@ -44,27 +44,27 @@ div
               b-button-group(size="sm", class="mx-1")
                 b-button(variant="primary", :to="'/buckets/' + data.item.id")
                   icon(name="folder-open").d-none.d-md-inline-block
-                  | Open
-                b-dropdown(variant="outline-secondary", size="sm", text="More")
+                  | Відкрити
+                b-dropdown(variant="outline-secondary", size="sm", text="Ще")
                   // FIXME: These also exist as almost-copies in the Bucket view, can maybe be shared/reused instead.
                   b-dropdown-item(
-                             :href="$aw.baseURL + '/api/0/buckets/' + data.item.id + '/export'",
-                             :download="'aw-bucket-export-' + data.item.id + '.json'",
-                             title="Export bucket to JSON",
-                             variant="secondary")
+                              :href="$aw.baseURL + '/api/0/buckets/' + data.item.id + '/export'",
+                              :download="'aw-bucket-export-' + data.item.id + '.json'",
+                              title="Експорт бази даних у форматі JSON",
+                              variant="secondary")
                       icon(name="download")
-                      | Export bucket as JSON
+                      | Експорт сховища (JSON)
                   b-dropdown-item(
                               @click="export_csv(data.item.id)",
-                             title="Export events to CSV",
-                             variant="secondary")
+                              title="Експорт записів у форматі CSV (для Excel)",
+                              variant="secondary")
                       icon(name="download")
-                      | Export events as CSV
+                      | Експорт записів (CSV)
                   b-dropdown-divider
                   b-dropdown-item-button(@click="openDeleteBucketModal(data.item.id)",
-                           title="Delete this bucket permanently",
-                           variant="danger")
-                    | #[icon(name="trash")] Delete bucket
+                            title="Видалити це сховище назавжди",
+                            variant="danger")
+                    | #[icon(name="trash")] Видалити сховище
 
     // Checks
     hr.mt-1(v-if="runChecks(device).length > 0")
@@ -73,44 +73,44 @@ div
       | &nbsp;
       | {{ msg }}
 
-  b-modal(id="delete-modal", title="Danger!", centered, hide-footer)
-    | Are you sure you want to delete bucket "{{delete_bucket_selected}}"?
+  b-modal(id="delete-modal", title="Увага!", centered, hide-footer)
+    | Ви впевнені, що хочете видалити сховище "{{delete_bucket_selected}}"?
     br
     br
-    b This is permanent and cannot be undone!
+    b Ця дія незворотна, дані будуть втрачені назавжди!
     hr
     div.float-right
       b-button.mx-2(@click="$root.$emit('bv::hide::modal','delete-modal')")
-        | Cancel
+        | Скасувати
       b-button(@click="deleteBucket(delete_bucket_selected)", variant="danger")
-        | Confirm
+        | Підтвердити видалення
 
-  h3 Import and export buckets
+  h3 Імпорт та експорт баз даних
 
   b-card-group.deck
-    b-card(header="Import buckets")
+    b-card(header="Імпорт сховищ")
       b-alert(v-if="import_error" show variant="danger" dismissable)
         | {{ import_error }}
       b-form-file(v-model="import_file"
-                  placeholder="Choose or drop a file here..."
-                  drop-placeholder="Drop file here...")
+                  placeholder="Виберіть або перетягніть файл сюди..."
+                  drop-placeholder="Відпустіть файл тут...")
       // TODO: This spinner could be placed in a more suitable place
       div(v-if="import_file" class="spinner-border" role="status")
       span
-        | A valid file to import is a JSON file from either an export of a single bucket or an export from multiple buckets.
-        | If there are buckets with the same name the import will fail.
-    b-card(header="Export buckets")
+        | Для імпорту приймаються лише JSON файли, згенеровані під час експорту одного або кількох сховищ.
+        | Якщо база даних з такою ж назвою вже існує, імпорт завершиться помилкою.
+    b-card(header="Експорт сховищ")
       b-button(:href="$aw.baseURL + '/api/0/export'",
                :download="'aw-bucket-export.json'",
-               title="Export bucket to JSON",
+               title="Експорт усіх баз даних у JSON",
                variant="outline-secondary")
         icon(name="download")
-        | Export all buckets as JSON
+        | Експортувати всі бази даних (JSON)
 
   hr
 
-  aw-devonly(reason="This section is still under development")
-    h2.p-2 Tools
+  aw-devonly(reason="Цей розділ ще в стані розробки")
+    h2.p-2 Інструменти сисадміна
 
     hr
 
@@ -177,10 +177,10 @@ export default {
       import_error: null,
       delete_bucket_selected: null,
       fields: [
-        { key: 'id', label: 'Bucket ID', sortable: true },
-        { key: 'hostname', sortable: true },
-        { key: 'last_updated', label: 'Updated', sortable: true },
-        { key: 'actions', label: '' },
+        { key: 'id', label: 'ID Сховища', sortable: true },
+        { key: 'hostname', label: 'Ім\'я ПК', sortable: true },
+        { key: 'last_updated', label: 'Оновлено', sortable: true },
+        { key: 'actions', label: 'Дії' },
       ],
     };
   },
@@ -195,7 +195,7 @@ export default {
         } catch (err) {
           console.log('Import failed');
           // TODO: Make aw-server report error message so it can be shown in the web-ui
-          this.import_error = 'Import failed, see aw-server logs for more info';
+          this.import_error = 'Помилка імпорту, перевірте логи aw-server для деталей';
         }
         // We need to reload buckets even if we fail because imports can be partial
         // (first bucket succeeds, second fails for example when importing multiple)
@@ -216,19 +216,19 @@ export default {
       const checks = [
         {
           msg: () => {
-            return `Device known by several hostnames: ${device.hostnames}`;
+            return `Пристрій має кілька імен хостів: ${device.hostnames}`;
           },
           failed: () => device.hostnames.length > 1,
         },
         {
           msg: () => {
-            return `Device known by several IDs: ${device.device_ids}`;
+            return `Пристрій має кілька ID: ${device.device_ids}`;
           },
           failed: () => device.device_ids.length > 1,
         },
         {
           msg: () => {
-            return `Device is a special device, unattributed to a hostname, or not assigned a device ID.`;
+            return `Це спеціальний пристрій без прив'язки до хосту або без присвоєного ID.`;
           },
           failed: () => _.isEqual(device.hostnames, ['unknown']),
         },

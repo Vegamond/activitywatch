@@ -1,8 +1,8 @@
 <template lang="pug">
 div
-  h3 Woops, this page was not found!
+  h3 Ой! Сторінку не знайдено.
   p.mb-0
-    | Try navigating back where you came from.
+    | Спробуйте повернутися на попередню сторінку або скористайтеся меню навігації.
 </template>
 
 <script lang="ts">

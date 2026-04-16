@@ -4,7 +4,7 @@
       button(type="button", class="close", @click="isPollVisible=false") &times;
       form
         p
-          | Hey there! You've been using ActivityWatch for a while. How likely are you to recommend it to a friend/colleague on a scale 1-10? (with 10 being the most likely)
+          | Привіт! Ви вже деякий час користуєтесь ActivityWatch. Наскільки ймовірно, що ви порекомендуєте його другові чи колезі за шкалою від 1 до 10? (де 10 — найбільш ймовірно)
         div(class="radio-options")
           div(v-for="i in options", class="option-group")
             input(type="radio", :id="'option' + i", name="rating", :value="i", v-model="rating")
@@ -13,39 +13,39 @@
               | {{ i }}
       div(style="display: flex; justify-content: space-between")
         a(@click="dontShowAgain" href="#")
-          | Don't show again
-        input(type="submit" value="Submit" @click="submit")
+          | Більше не показувати
+        input(type="submit" value="Надіслати" @click="submit")
 
     b-alert(v-if="isPosFollowUpVisible", variant="info" show)
       button(type="button", class="close", @click="isPosFollowUpVisible=false") &times;
       p
-        | We're happy to hear you enjoy using ActivityWatch, but we can do better!
+        | Ми раді, що вам подобається ActivityWatch, але ми можемо стати ще кращими!
         br
-        | To help us help you, here are a few things you can do:
+        | Щоб допомогти нам, ви можете зробити наступне:
       ul.small
         li
-          | Support us on #[a(href="https://www.patreon.com/erikbjare") Patreon] or #[a(href="https://opencollective.com/activitywatch") Open Collective] (or by #[a(href="https://activitywatch.net/donate/") other donation methods]).
+          | Підтримати нас на #[a(href="https://www.patreon.com/erikbjare") Patreon] або #[a(href="https://opencollective.com/activitywatch") Open Collective] (чи #[a(href="https://activitywatch.net/donate/") іншим способом]).
         li
-          | Tell your friends and colleagues!
+          | Розповісти друзям та колегам!
         li
-          | Post about it on social media, we are on #[a(href="https://twitter.com/ActivityWatchIt") Twitter] and #[a(href="https://www.facebook.com/ActivityWatch") Facebook].
+          | Написати про нас у соцмережах, ми є у #[a(href="https://twitter.com/ActivityWatchIt") Twitter] та #[a(href="https://www.facebook.com/ActivityWatch") Facebook].
         //li
-          | Fill out the #[a(href="https://forms.gle/q2N9K5RoERBV8kqPA") feedback form].
+          | Заповнити #[a(href="https://forms.gle/q2N9K5RoERBV8kqPA") форму зворотного зв'язку].
         li
-          | Rate us on #[a(href="https://alternativeto.net/software/activitywatch/about/") AlternativeTo] and #[a(href="https://play.google.com/store/apps/details?id=net.activitywatch.android") Google Play Store].
+          | Оцінити нас на #[a(href="https://alternativeto.net/software/activitywatch/about/") AlternativeTo] та в #[a(href="https://play.google.com/store/apps/details?id=net.activitywatch.android") Google Play Store].
         li
-          | Join our #[a(href="https://discord.gg/vDskV9q") Discord server].
+          | Приєднатися до нашого #[a(href="https://discord.gg/vDskV9q") Discord сервера].
         li
-          | Sign up for the #[a(href="http://eepurl.com/cTU6QX") newsletter] (we rarely send anything).
+          | Підписатися на #[a(href="http://eepurl.com/cTU6QX") новини] (ми рідко щось надсилаємо).
 
     b-alert(v-if="isNegFollowUpVisible", variant="info" show)
       button(type="button", class="close", @click="isNegFollowUpVisible=false") &times;
-      | We are sorry to hear that you did not like ActivityWatch, but we want to improve! We would be very thankful if you helped us by:
+      | Шкода чути, що вам не сподобався ActivityWatch, але ми хочемо стати кращими! Будемо дуже вдячні, якщо ви допоможете нам:
       ul
         li
-          | Fill out the #[a(href="https://forms.gle/q2N9K5RoERBV8kqPA") feedback form].
+          | Заповніть #[a(href="https://forms.gle/q2N9K5RoERBV8kqPA") форму зворотного зв'язку].
         li
-          | Vote for new features on the #[a(href="https://forum.activitywatch.net/c/features") forum].
+          | Проголосуйте за нові функції на #[a(href="https://forum.activitywatch.net/c/features") форумі].
 </template>
 
 <style scoped>

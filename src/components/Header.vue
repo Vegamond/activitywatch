@@ -15,21 +15,21 @@ div(:class="{'fixed-top-padding': fixedTopMenu}")
         b-nav-item(v-if="activityViews && activityViews.length === 1", v-for="view in activityViews", :key="view.name", :to="view.pathUrl")
           div.px-2.px-lg-1
             icon(name="calendar-day")
-            | Activity
+            | Статистика
 
         // If multiple (or no) activity views are available
         b-nav-item-dropdown(v-if="!activityViews || activityViews.length !== 1")
           template(slot="button-content")
             div.d-inline.px-2.px-lg-1
               icon(name="calendar-day")
-              | Activity
+              | Статистика
           b-dropdown-item(v-if="activityViews === null", disabled)
-            span.text-muted Loading...
+            span.text-muted Завантаження...
             br
           b-dropdown-item(v-else-if="activityViews && activityViews.length <= 0", disabled)
-            | No activity reports available
+            | Немає звітів про активність
             br
-            small Make sure you have both an AFK and window watcher running
+            small Переконайтеся, що запущені трекери активності вікон та клавіатури/миші (AFK)
           b-dropdown-item(v-for="view in activityViews", :key="view.name", :to="view.pathUrl")
             icon(:name="view.icon")
             | {{ view.name }}
@@ -37,12 +37,12 @@ div(:class="{'fixed-top-padding': fixedTopMenu}")
         b-nav-item(to="/timeline" style="font-color: #000;")
           div.px-2.px-lg-1
             icon(name="stream")
-            | Timeline
+            | Хронологія
 
         b-nav-item(to="/stopwatch")
           div.px-2.px-lg-1
             icon(name="stopwatch")
-            | Stopwatch
+            | Таймер
 
       // Brand on large screens (centered)
       b-navbar-nav.abs-center.d-none.d-lg-block
@@ -55,43 +55,78 @@ div(:class="{'fixed-top-padding': fixedTopMenu}")
           template(slot="button-content")
             div.d-inline.px-2.px-lg-1
               icon(name="tools")
-              | Tools
+              | Інструменти
           b-dropdown-item(to="/search")
             icon(name="search")
-            | Search
+            | Пошук
           b-dropdown-item(to="/trends" v-if="devmode")
             icon(name="chart-line")
-            | Trends
+            | Тренди
           b-dropdown-item(to="/report" v-if="devmode")
             icon(name="chart-pie")
-            | Report
+            | Звіти
           b-dropdown-item(to="/alerts" v-if="devmode")
             icon(name="flag-checkered")
-            | Alerts
+            | Сповіщення
           b-dropdown-item(to="/timespiral" v-if="devmode")
             icon(name="history")
-            | Timespiral
+            | Спіраль часу
           b-dropdown-item(to="/query")
             icon(name="code")
-            | Query
+            | Запити (Query)
           b-dropdown-item(to="/graph" v-if="devmode")
             // TODO: use circle-nodes instead in the future
             icon(name="project-diagram")
-            | Graph
+            | Графіки
 
         b-nav-item(to="/buckets")
           div.px-2.px-lg-1
             icon(name="database")
-            | Raw Data
+            | База даних (Сховища)
         b-nav-item(to="/settings")
           div.px-2.px-lg-1
             icon(name="cog")
-            | Settings
+            | Налаштування
 </template>
 
 <style lang="scss" scoped>
+@import '../style/globals';
+
 .fixed-top-padding {
   padding-bottom: 3.5em;
+}
+
+.aw-navbar {
+  background-color: white;
+  border: solid $lightBorderColor;
+  border-width: 0 0 1px 0;
+}
+
+.nav-item {
+  align-items: center;
+
+  margin-left: 0.2em;
+  margin-right: 0.2em;
+  border-radius: 0.5em;
+
+  &:hover {
+    background-color: #ddd;
+  }
+}
+
+.abs-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+</style>
+
+<style lang="scss">
+// Needed because dropdown somehow doesn't properly work with scoping
+.nav-item {
+  .nav-link {
+    color: #555 !important;
+  }
 }
 </style>
 
@@ -182,40 +217,3 @@ export default {
   },
 };
 </script>
-
-<style lang="scss" scoped>
-@import '../style/globals';
-
-.aw-navbar {
-  background-color: white;
-  border: solid $lightBorderColor;
-  border-width: 0 0 1px 0;
-}
-
-.nav-item {
-  align-items: center;
-
-  margin-left: 0.2em;
-  margin-right: 0.2em;
-  border-radius: 0.5em;
-
-  &:hover {
-    background-color: #ddd;
-  }
-}
-
-.abs-center {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-</style>
-
-<style lang="scss">
-// Needed because dropdown somehow doesn't properly work with scoping
-.nav-item {
-  .nav-link {
-    color: #555 !important;
-  }
-}
-</style>

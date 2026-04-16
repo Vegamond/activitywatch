@@ -1,53 +1,53 @@
 <template lang="pug">
 // The category edit modal
-b-modal(id="edit" ref="edit" title="Edit category" @show="resetModal" @hidden="hidden" @ok="handleOk")
+b-modal(id="edit" ref="edit" title="Редагувати категорію" ok-title="Зберегти" cancel-title="Скасувати" @show="resetModal" @hidden="hidden" @ok="handleOk")
   div.my-1
-    b-input-group.my-1(prepend="Name")
+    b-input-group.my-1(prepend="Назва")
       b-form-input(v-model="editing.name")
-    b-input-group(prepend="Parent")
+    b-input-group(prepend="Батьківська")
       b-select(v-model="editing.parent", :options="allCategories")
     //| ID: {{editing.id}}
 
   hr
   div.my-1
-    b Rule
-    b-input-group.my-1(prepend="Type")
+    b Правило (Фільтр)
+    b-input-group.my-1(prepend="Тип")
       b-select(v-model="editing.rule.type", :options="allRuleTypes")
     div(v-if="editing.rule.type === 'regex'")
-      b-input-group.my-1(prepend="Pattern")
+      b-input-group.my-1(prepend="Шаблон")
         b-form-input(v-model="editing.rule.regex")
       div.d-flex
         div.flex-grow-1
           b-form-checkbox(v-model="editing.rule.ignore_case" switch)
-            | Case insensitive
+            | Ігнорувати регістр (ВЕЛИКІ/малі літери)
         div.flex-grow-1
           small.text-right
             //div(v-if="valid" style="color: green") Valid
-            div(v-if="!validPattern" style="color: red") Invalid pattern
-            div(v-if="validPattern && broad_pattern" style="color: orange") Pattern too broad
+            div(v-if="!validPattern" style="color: red") Недійсний шаблон
+            div(v-if="validPattern && broad_pattern" style="color: orange") Шаблон занадто загальний
 
   hr
   div.my-1
-    b Color
+    b Колір
 
     b-form-checkbox(v-model="editing.inherit_color" switch)
-      | Inherit parent color
+      | Успадкувати колір батьківської категорії
     div.mt-1(v-show="!editing.inherit_color")
       color-picker(v-model="editing.color")
 
   hr
   div.my-1
-    b Productivity score
+    b Оцінка продуктивності
     b-form-checkbox(v-model="editing.inherit_score" switch)
-      | Inherit parent score
-    b-input-group.my-1(prepend="Score" v-if="!editing.inherit_score")
+      | Успадкувати оцінку батьківської категорії
+    b-input-group.my-1(prepend="Оцінка" v-if="!editing.inherit_score")
       b-form-input(v-model="editing.score")
 
   hr
   div.my-1
     b-btn(variant="danger", @click="removeClass(categoryId); $refs.edit.hide()")
       icon(name="trash")
-      | Remove category
+      | Видалити категорію
 </template>
 
 <script lang="ts">
@@ -85,12 +85,12 @@ export default {
   },
   computed: {
     ...mapState(useCategoryStore, {
-      allCategories: state => [{ value: [], text: 'None' }].concat(state.allCategoriesSelect),
+      allCategories: state => [{ value: [], text: 'Немає (Коренева)' }].concat(state.allCategoriesSelect),
     }),
     allRuleTypes: function () {
       return [
-        { value: 'none', text: 'None' },
-        { value: 'regex', text: 'Regular Expression' },
+        { value: 'none', text: 'Немає' },
+        { value: 'regex', text: 'Регулярний вираз (Regex)' },
         //{ value: 'glob', text: 'Glob pattern' },
       ];
     },

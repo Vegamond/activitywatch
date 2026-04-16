@@ -1,10 +1,10 @@
 <template lang="pug">
 div
-  h1 Timespiral
+  h1 Спіраль часу (Timespiral)
   b-alert(show, variant="info")
-    | This is a work-in-progress experiment.
-  div Bucket: {{ bucketId }}
-  div Events: {{ events.length }}
+    | Це експериментальна функція, яка знаходиться в процесі розробки.
+  div Сховище: {{ bucketId }}
+  div Записи: {{ events.length }}
   Timespiral(:events="events")
 </template>
 
@@ -28,7 +28,7 @@ export default {
     await bucketStore.ensureLoaded();
     const buckets = bucketStore.bucketsAFK(bucketStore.hosts[0]);
     if (buckets.length == 0) {
-      console.warn("Couldn't find suitable bucket");
+      console.warn("Не вдалося знайти відповідне сховище");
       return;
     }
     this.bucketId = buckets[0];
@@ -38,8 +38,8 @@ export default {
       start: new Date('2022-08-08'),
     });
     this.events = bucket.events;
-    console.log('Retrieved events:', this.events);
-    console.log('First/last event:', this.events[0], this.events[this.events.length - 1]);
+    console.log('Отримано записи:', this.events);
+    console.log('Перший/останній запис:', this.events[0], this.events[this.events.length - 1]);
   },
   methods: {
     onEventClick(event) {

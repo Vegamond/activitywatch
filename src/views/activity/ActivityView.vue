@@ -8,27 +8,27 @@ div(v-if="view")
     div.col-md-6.col-lg-4.p-3(v-if="editing")
       b-button(@click="addVisualization" variant="outline-dark" block size="lg")
         icon(name="plus")
-        span Add visualization
+        span Додати візуалізацію
 
   div(v-if="editing").mt-2
     div.d-flex.flex-row-reverse
       b-button(variant="outline-dark" @click="discard(); editing = !editing;")
         icon(name="times")
-        span Cancel
+        span Скасувати
       b-button.mr-2(variant="success" @click="save(); editing = !editing;")
         icon(name="save")
-        span Save
+        span Зберегти
     div.mt-2.d-flex.flex-row-reverse
       b-button(variant="warning" size="sm" @click="restoreDefaults();")
         icon(name="undo")
-        span Restore defaults
+        span Скинути до стандартних
       b-button.mr-2(variant="danger" size="sm" @click="remove();")
         icon(name="trash")
-        span Remove
+        span Видалити
   div(v-else).d-flex.flex-row-reverse.mt-2
     b-button(variant="outline-dark" size="sm" @click="editing = !editing")
       icon(name="edit")
-      span Edit view
+      span Редагувати вигляд
 </template>
 
 <script lang="ts">
@@ -88,7 +88,7 @@ export default {
     restoreDefaults() {
       useViewsStore().restoreDefaults();
       alert(
-        "All views have been restored to defaults. Changes won't be saved until you click 'Save'."
+        "Всі вигляди відновлено до стандартних. Зміни не будуть збережені, доки ви не натиснете «Зберегти»."
       );
       // If we're on an URL that might become invalid, navigate to the main/default view
       if (!this.$route.path.includes('default')) {
@@ -102,10 +102,10 @@ export default {
       let props = {};
 
       if (type === 'custom_vis') {
-        const visname = prompt('Please enter the watcher name', 'aw-watcher-');
+        const visname = prompt('Будь ласка, введіть назву трекера (watcher)', 'aw-watcher-');
         if (!visname) return;
 
-        const title = prompt('Please enter the visualization title');
+        const title = prompt('Будь ласка, введіть заголовок для візуалізації');
         if (!title) return;
 
         props = {

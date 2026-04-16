@@ -3,27 +3,27 @@ div
   h3 {{ id }}
   table
     tr
-      th Type:
+      th Тип:
       td {{ bucket.type }}
     tr
-      th Client:
+      th Клієнт (Трекер):
       td {{ bucket.client }}
     tr
-      th Hostname:
+      th Ім'я комп'ютера (Хост):
       td {{ bucket.hostname }}
     tr
-      th Created:
+      th Створено:
       td {{ bucket.created | iso8601 }}
     tr(v-if="bucket.metadata")
-      th First/last event:
+      th Перший / Останній запис:
       td
         | {{ bucket.metadata.start}} /
         | {{ bucket.metadata.end }}
     tr
-      th Eventcount:
+      th Кількість записів:
       td {{ eventcount }}
     tr
-      th Data:
+      th Додаткові дані:
       td {{ bucket.data }}
 
   input-timeinterval(v-model="daterange", :maxDuration="maxDuration")

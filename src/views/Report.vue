@@ -1,11 +1,11 @@
 <template lang="pug">
 div
-  h3 Report
+  h3 Звіт
 
-  | Generate a report of time spent on a certain category of device activity.
+  | Згенеруйте звіт про час, проведений у певній категорії активності пристрою.
 
   b-alert.mt-2(style="warning" show)
-    | This feature is still in early development.
+    | Ця функція все ще знаходиться на стадії ранньої розробки.
 
   b-alert(v-if="error" show variant="danger")
     | {{error}}
@@ -14,22 +14,22 @@ div
     template(v-slot:input-group-append)
       b-button(type="button", @click="generate()" variant="success" :disabled="!has_pattern")
         icon(name="search")
-        | Generate
+        | Згенерувати
 
   div.d-flex.mt-1
-    span.mr-auto.small(style="color: #666") Hostname: {{queryOptions.hostname}}
+    span.mr-auto.small(style="color: #666") Ім'я хоста: {{queryOptions.hostname}}
     b-button.border-0(size="sm", variant="outline-dark" @click="show_options = !show_options")
       span(v-if="!show_options")
-        | #[icon(name="angle-double-down")] Show options
+        | #[icon(name="angle-double-down")] Показати налаштування
       span(v-else)
-        | #[icon(name="angle-double-up")] Hide options
+        | #[icon(name="angle-double-up")] Приховати налаштування
 
   div(v-show="show_options")
-    h4 Options
+    h4 Налаштування
     aw-query-options(v-model="queryOptions")
 
   div(v-if="status == 'searching'")
-    div #[icon(name="spinner" pulse)] Searching...
+    div #[icon(name="spinner" pulse)] Пошук записів...
 
 
   div(v-if="events != null")
@@ -37,13 +37,13 @@ div
 
     div.d-flex
       div.flex-fill
-        | Found {{ events.length }} events in {{ queryTime / 1000 }} seconds
+        | Знайдено {{ events.length }} записів за {{ queryTime / 1000 }} секунд
       div
         b-input-group(size="sm")
           b-input-group-prepend
             b-input-group-text
               icon(name="save")
-              .mx-1 Export as:
+              .mx-1 Експортувати як:
           b-input-group-append
             b-button(type="button", @click="export_csv()" variant="outline-dark")
               | CSV
@@ -54,7 +54,7 @@ div
 
     vis-timeline(:events="events.slice(0, 500)" filterShortEvents=true)
     div.small(v-if="events.length > 500")
-      | Too many events, will only show last 500 events.
+      | Забагато записів, відображаються лише останні 500.
 
     hr
 
@@ -69,9 +69,9 @@ div
     hr
 
     div
-      | Didn't find what you were looking for?
+      | Не знайшли те, що шукали?
       br
-      | Add a week to the search: #[b-button(size="sm" variant="outline-dark" @click="start = start.subtract(1, 'week'); search()") +1 week]
+      | Додати тиждень до пошуку: #[b-button(size="sm" variant="outline-dark" @click="start = start.subtract(1, 'week'); search()") +1 тиждень]
 
 </template>
 

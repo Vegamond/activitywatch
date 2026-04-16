@@ -1,10 +1,10 @@
 <template lang="pug">
 div
-  h3 Developer zone
-  | Just some tools to aid in development and debugging.
+  h3 Зона розробника
+  | Деякі інструменти для допомоги в розробці та налагодженні.
 
   p
-    | Nothing to see here right now...
+    | Наразі тут порожньо...
 </template>
 
 <script lang="ts">

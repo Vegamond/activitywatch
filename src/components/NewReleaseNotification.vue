@@ -1,16 +1,16 @@
 <template lang="pug">
-  div
-    b-alert(v-if="isVisible", variant="info", show)
-      | A new release, v{{ latestVersion }}, is available for
-      | #[a(href="https://activitywatch.net/downloads/" target="_blank" class="alert-link") download],
-      | you can also #[a(href="javascript:void(0);" class="alert-link" @click="disableCheck") disable]
-      | future reminders and checks for updates.
-      button(type="button", class="close", @click="isVisible=false") &times;
+div
+  b-alert(v-if="isVisible", variant="info", show)
+    | Доступна нова версія програми (v{{ latestVersion }}) для
+    | #[a(href="https://activitywatch.net/downloads/" target="_blank" class="alert-link") завантаження].
+    | Ви також можете #[a(href="javascript:void(0);" class="alert-link" @click="disableCheck") вимкнути]
+    | майбутні нагадування та автоматичну перевірку оновлень.
+    button(type="button", class="close", @click="isVisible=false") &times;
 
-    b-alert(v-if="isFollowUpVisible", variant="success", show)
-      | Checking for new releases is now disabled, you can re-enable it in the
-      | #[router-link(to="/settings" class="alert-link" @click.native="isFollowUpVisible=false") settings page].
-      button(type="button", class="close", @click="isFollowUpVisible=false") &times;
+  b-alert(v-if="isFollowUpVisible", variant="success", show)
+    | Автоматичну перевірку нових версій вимкнено. Ви зможете знову увімкнути її на
+    | #[router-link(to="/settings" class="alert-link" @click.native="isFollowUpVisible=false") сторінці налаштувань].
+    button(type="button", class="close", @click="isFollowUpVisible=false") &times;
 </template>
 
 <script lang="ts">
@@ -22,7 +22,7 @@ import { mapWritableState } from 'pinia';
 import { useSettingsStore, LONG_BACKOFF_PERIOD, SHORT_BACKOFF_PERIOD } from '~/stores/settings';
 import { getClient } from '~/util/awclient';
 
-// After reminding the user every SHORT_BACKOFF_PERIOD days for BACKOFF_THRESHOLD times, switch to LONG_BACKOFF_PERIOD
+// Після нагадування користувачеві кожні SHORT_BACKOFF_PERIOD днів протягом BACKOFF_THRESHOLD разів, перемикаємося на LONG_BACKOFF_PERIOD
 const BACKOFF_THRESHOLD = 5;
 
 export default {
@@ -34,7 +34,6 @@ export default {
       currentVersion: null,
       latestVersion: null,
       latestVersionDate: null,
-      // The following constants can be used in other files, such as ReleaseNotificationSettings.vue
       SHORT_BACKOFF_PERIOD: SHORT_BACKOFF_PERIOD,
       LONG_BACKOFF_PERIOD: LONG_BACKOFF_PERIOD,
     };
@@ -75,7 +74,7 @@ export default {
         const response = await getClient().getInfo();
         this.currentVersion = this.cleanVersionTag(response.version);
       } catch (err) {
-        console.error('unable to connect to aw-server: ', err);
+        console.error('не вдалося підключитися до aw-server: ', err);
       }
     },
     async retrieveLatestVersion() {
@@ -86,37 +85,30 @@ export default {
         this.latestVersion = this.cleanVersionTag(response.data.tag_name);
         this.latestVersionDate = moment(response.data.published_at);
       } catch (err) {
-        console.error('unable to connect to GitHub API to check for latest version: ', err);
+        console.error('не вдалося підключитися до GitHub API для перевірки версії: ', err);
       }
     },
     cleanVersionTag(tag) {
       tag = tag.trim();
-
-      // Remove the build metadata if it exists, e.g. 'v0.8.dev+c6433ea'
       const plus_idx = tag.indexOf('+');
       tag = tag.substring(0, plus_idx != -1 ? plus_idx : tag.length);
-      // Remove server type if it exists, e.g. 'v0.8.0 (rust)'
       const space_idx = tag.indexOf(' ');
       tag = tag.substring(0, space_idx != -1 ? space_idx : tag.length);
 
       return semver.valid(tag);
     },
     getHasNewRelease() {
-      // Null version means format was invalid, so fail silently and not show reminder
-      if (this.currentVersion && this.latestVersion)
-        return semver.lt(this.currentVersion, this.latestVersion);
-      return false;
+      if (!this.currentVersion || !this.latestVersion) return false;
+      return semver.gt(this.latestVersion, this.currentVersion);
     },
     getReleaseIsReady() {
-      // Want to make sure that the latest release is out for a week to make sure it's well tested
-      if (this.latestVersionDate) return moment() >= this.latestVersionDate.add(7, 'days');
-      return false;
+      if (!this.latestVersionDate) return false;
+      return moment().diff(this.latestVersionDate, 'hours') > 24;
     },
     disableCheck() {
+      this.data = { ...this.data, isEnabled: false };
       this.isVisible = false;
       this.isFollowUpVisible = true;
-      this.data.isEnabled = false;
-      this.saveData();
     },
   },
 };

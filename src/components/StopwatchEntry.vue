@@ -2,24 +2,24 @@
 div
   div.row.px-3.py-2.stopwatch-entry#root
     div.flex-fill
-      span #[b {{event.data.label || 'No label'}}]
+      span #[b {{event.data.label || 'Без назви'}}]
       span(style="color: #888") &nbsp;|&nbsp;
       span(v-if="event.data.running")
-        | Running for #[span(:title="event.timestamp") {{event.data.running ? (now - event.timestamp) / 1000 : event.duration | friendlyduration}}]
-        | &nbsp;(Started {{ event.timestamp | shorttime }})
+        | Триває #[span(:title="event.timestamp") {{event.data.running ? (now - event.timestamp) / 1000 : event.duration | friendlyduration}}]
+        | &nbsp;(Початок: {{ event.timestamp | shorttime }})
       span(v-else)
-        | Started #[span(:title="event.timestamp") {{event.timestamp | friendlytime}}]
+        | Запущено #[span(:title="event.timestamp") {{event.timestamp | friendlytime}}]
         | &nbsp;({{event.data.running ? (now - event.timestamp) / 1000 : event.duration | friendlyduration}})
     div
       b-button.mx-1(v-if="event.data.running", @click="stop", variant="outline-primary", size="sm")
         icon.ml-0.mr-1(name="stop")
-        | Stop
+        | Зупинити
       b-button.mx-1(v-if="!event.data.running", @click="$emit('new')", variant="outline-primary", size="sm")
         icon.ml-0.mr-1(name="play")
-        | Start new
+        | Почати новий
       b-button.mx-1(v-b-modal="'edit-modal-' + event.id", variant="outline-dark", size="sm")
         icon.ml-0.mr-1(name="edit")
-        | Edit
+        | Редагувати
   event-editor(:event="event", :bucket_id="bucket_id", @save="save", @delete="delete_")
 </template>
 

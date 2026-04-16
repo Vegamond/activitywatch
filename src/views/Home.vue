@@ -1,71 +1,71 @@
 <template lang="pug">
 div
   b-alert(v-if="$isAndroid" show)
-    | #[b Note:] ActivityWatch on Android is in a very early stage of development. There will be bugs, but we hope you bear with us as we refine things and get it on par with the desktop version of ActivityWatch (which you should try!).
+    | #[b Примітка:] ActivityWatch для Android знаходиться на ранній стадії розробки. Можливі помилки, але ми сподіваємося на ваше розуміння, поки ми вдосконалюємо додаток до рівня десктопної версії (яку вам теж варто спробувати!).
 
-  h3 Hello early user,
+  h3 Вітаємо!
   p
-    | It's still early days for ActivityWatch#[span(v-if="$isAndroid") (especially on Android!)]. We've come a long way but we need users (like you!)
-    | to provide feedback and help us turn ActivityWatch into a successful project.
-    | Early users like you mean a lot to us, and we hope you'll reach out to us with any ideas you have for improvements!
+    | ActivityWatch продовжує активно розвиватися#[span(v-if="$isAndroid") (особливо на Android!)]. Ми пройшли довгий шлях, але нам потрібен зворотний зв'язок від користувачів (таких як ви!),
+    | щоб перетворити ActivityWatch на успішний проект.
+    | Ваші відгуки дуже важливі для нас, і ми сподіваємося, що ви поділитеся своїми ідеями щодо покращення!
   p
-    | If you are a developer, we hope you can contribute by writing a watcher, visualization, or something else, and share it with us on the forum!
+    | Якщо ви розробник, ми будемо раді вашому внеску: створенню нових трекерів, візуалізацій або чогось іншого. Діліться цим на нашому форумі!
   p
-    div Thank you for using ActivityWatch!
-    small If you have a minute to spare, please take the time to fill out our #[a(href="https://forms.gle/q2N9K5RoERBV8kqPA") user survey] or #[a(href="https://forum.activitywatch.net/c/features") vote on features on the forum].
+    div Дякуємо, що використовуєте ActivityWatch!
+    small Якщо у вас є вільна хвилинка, будь ласка, пройдіть наше #[a(href="https://forms.gle/q2N9K5RoERBV8kqPA") опитування користувачів] або #[a(href="https://forum.activitywatch.net/c/features") проголосуйте за нові функції на форумі].
 
   hr
 
   div.row
     div.col-md-6
-      h4 Spread the word
+      h4 Розкажіть про нас
       p
-        | Nothing is as motivating as getting ActivityWatch into the hands of users.
-        | By sharing it you get us to make ActivityWatch even better!
+        | Ніщо так не мотивує, як бачити, що ActivityWatch допомагає людям.
+        | Розповідаючи про нас, ви допомагаєте зробити ActivityWatch ще кращим!
       ul
-        li Give us a like and a review on #[a(href="https://alternativeto.net/software/activitywatch/") AlternativeTo]
-        li Vote on us at #[a(href="https://www.producthunt.com/posts/activitywatch") ProductHunt]
-        li Follow us and spread the word on #[a(href="https://twitter.com/ActivityWatchIt") Twitter] and #[a(href="https://www.facebook.com/ActivityWatch") Facebook]
-        li Star us on #[a(href="https://github.com/ActivityWatch/activitywatch") GitHub]
+        li Поставте лайк та залиште відгук на #[a(href="https://alternativeto.net/software/activitywatch/") AlternativeTo]
+        li Проголосуйте за нас на #[a(href="https://www.producthunt.com/posts/activitywatch") ProductHunt]
+        li Читайте нас та діліться новинами у #[a(href="https://twitter.com/ActivityWatchIt") Twitter] та #[a(href="https://www.facebook.com/ActivityWatch") Facebook]
+        li Поставте зірочку на #[a(href="https://github.com/ActivityWatch/activitywatch") GitHub]
 
     div.col-md-6
-      h4 Support us!
+      h4 Підтримайте нас!
       p
-        | Do you like ActivityWatch? Has it helped you? Help us help you by donating!
-        | You can donate to us via:
+        | Вам подобається ActivityWatch? Він допоміг вам? Допоможіть нам розвивати його далі!
+        | Ви можете підтримати нас через:
       ul
         li #[a(href="https://www.patreon.com/erikbjare") Patreon]
         li #[a(href="https://opencollective.com/activitywatch") Open Collective]
         li #[a(href="https://liberapay.com/ActivityWatch/") Liberapay]
-        li #[a(href="https://activitywatch.net/donate/") Other methods] (incl. cryptocurrency)
+        li #[a(href="https://activitywatch.net/donate/") Інші способи] (вкл. криптовалюту)
       p
-        | For more info, please visit the #[a(href="https://activitywatch.net/donate/") donation page on the website].
+        | Для отримання додаткової інформації відвідайте #[a(href="https://activitywatch.net/donate/") сторінку підтримки на нашому сайті].
 
   hr
 
   div.row
     div.col-md-6
-      h4 Resources
+      h4 Корисні ресурси
       p
         ul
-          li #[a(href="https://activitywatch.net/") Website]
-          li #[a(href="https://activitywatch.readthedocs.org/") Documentation]
-          li #[a(href="https://forum.activitywatch.net/") Forum]
+          li #[a(href="https://activitywatch.net/") Вебсайт]
+          li #[a(href="https://activitywatch.readthedocs.org/") Документація]
+          li #[a(href="https://forum.activitywatch.net/") Форум]
           li #[a(href="https://discord.gg/vDskV9q") Discord]
           li #[a(href="https://github.com/ActivityWatch/activitywatch") GitHub]
-          li #[a(href="/api/") API Browser]
+          li #[a(href="/api/") Перегляд API (API Browser)]
 
     div.col-md-6
-      h4 Want to know what we're working on?
+      h4 Хочете знати, над чим ми працюємо?
       p
-        | Check out the #[a(href="https://forum.activitywatch.net/c/news") development updates]!
+        | Читайте про #[a(href="https://forum.activitywatch.net/c/news") останні оновлення розробки]!
 
   hr
 
   p
     small
       i
-        | You can change which page opens when you open ActivityWatch (instead of this page) in the #[router-link(to="/settings") settings].
+        | Ви можете змінити стартову сторінку (щоб відкривалася не ця сторінка) у #[router-link(to="/settings") налаштуваннях].
 
 </template>
 

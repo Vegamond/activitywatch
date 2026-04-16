@@ -1,43 +1,43 @@
 <template lang="pug">
 div
-  h3 Merge buckets
+  h3 Об'єднання сховищ даних (Бакетів)
   p.small
-    | Sometimes, you might want to merge the events of two buckets together into one. 
-    | This is commonly useful to address the case where your hostname might have changed, 
-    | creating two buckets for the same watcher and host, which you want to combine together again.
+    | Іноді виникає потреба об'єднати записи активності з двох різних сховищ в одне. 
+    | Це часто буває корисно, якщо, наприклад, змінилося ім'я вашого комп'ютера, 
+    | через що трекер створив два окремі сховища для одного пристрою, і ви хочете знову злити їх разом.
 
   // TODO: select which buckets to merge
   b-row
     b-col
-      h4 Bucket from
+      h4 З якого сховища (Джерело)
       b-form-select(v-model="bucket_from" :options="buckets" :disabled="buckets.length === 0")
       p.small
-        | Select the bucket from which you want to merge the events.
-        | This bucket will be deleted after the merge.
+        | Виберіть сховище, з якого потрібно перенести записи активності.
+        | УВАГА: Це сховище буде видалено після завершення об'єднання.
       p.small(v-if="events_from !== null")
-        | Events: {{ events_from.length }}
+        | Кількість записів: {{ events_from.length }}
     b-col
-      h4 Bucket to
+      h4 В яке сховище (Призначення)
       b-form-select(v-model="bucket_to" :options="buckets" :disabled="buckets.length === 0")
       p.small
-        | Select the bucket to which you want to merge the events.
-        | This bucket will remain after the merge.
+        | Виберіть основне сховище, куди будуть додані записи.
+        | Це сховище залишиться після об'єднання.
       p.small(v-if="events_to !== null")
-        | Events: {{ events_to.length }}
+        | Кількість записів: {{ events_to.length }}
 
   // TODO: check for overlapping events
   div(v-if="overlappingEvents !== null && overlappingEvents.length > 0")
-    h3 Overlapping events
+    h3 Накладання подій (Конфлікт часу)
     p
-      | The following {{ overlappingEvents.length }} events are overlapping:
+      | Знайдено {{ overlappingEvents.length }} подій, які відбувалися одночасно і накладаються одна на одну:
       ul
         li(v-for="event in overlappingEvents")
           | {{ event[0].start }} - {{ event[0].end }} ({{ event[0].event.id }}) 
-          | overlaps with 
+          | накладається на 
           | {{ event[1].start }} - {{ event[1].end }} ({{ event[1].event.id }})
 
   // TODO: confirm dialog
-  b-button(variant="success" :disabled="!validate" @click="merge()") Merge
+  b-button(variant="success" :disabled="!validate" @click="merge()") Об'єднати дані
 
   // TODO: delete old bucket? (ask user to backup their db if they want to be able to restore after delete)
 </template>

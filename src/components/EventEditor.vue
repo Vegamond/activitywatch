@@ -1,32 +1,32 @@
 <template lang="pug">
-b-modal(v-if="event && event.id", :id="'edit-modal-' + event.id", ref="eventEditModal", title="Edit event", centered, hide-footer)
+b-modal(v-if="event && event.id", :id="'edit-modal-' + event.id", ref="eventEditModal", title="Редагувати запис часу", centered, hide-footer)
   div(v-if="!editedEvent")
-    | Loading event...
+    | Завантаження даних...
 
   div(v-else)
     table(style="width: 100%")
       tr
-        th Bucket
+        th Сховище
         td {{ bucket_id }}
       tr
         th ID
         td {{ event.id }}
       tr
-        th Start
+        th Початок
         datetime(type="datetime" v-model="start")
       tr
-        th End
+        th Завершення
         datetime(type="datetime" v-model="end")
       tr
-        th Duration
+        th Тривалість
         td {{ editedEvent.duration | friendlyduration }}
 
     hr
 
     table(style="width: 100%")
       tr
-        th Key
-        th Value
+        th Параметр (Ключ)
+        th Значення
       tr(v-for="(v, k) in editedEvent.data" :key="k")
         td
           b-input(disabled, :value="k", size="sm")
@@ -40,14 +40,14 @@ b-modal(v-if="event && event.id", :id="'edit-modal-' + event.id", ref="eventEdit
     div.float-left
       b-button.mx-1(@click="delete_(); close();" variant="danger")
         icon.mx-1(name="trash")
-        | Delete
+        | Видалити
     div.float-right
       b-button.mx-1(@click="close")
         icon.mx-1(name="times")
-        | Cancel
+        | Скасувати
       b-button.mx-1(@click="save(); close();", variant="primary")
         icon.mx-1(name="save")
-        | Save
+        | Зберегти
 </template>
 
 <style lang="scss"></style>

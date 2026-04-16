@@ -8,20 +8,20 @@ div
       template(v-slot:button-content)
         icon(name="cog")
       b-dropdown-item(v-for="t in types" :key="t" variant="outline-secondary" @click="$emit('onTypeChange', id, t)")
-        | {{ visualizations[t].title }} #[span.small(v-if="!visualizations[t].available" style="color: #A50") (no data)]
+        | {{ visualizations[t].title }} #[span.small(v-if="!visualizations[t].available" style="color: #A50") (немає даних)]
     b-button.p-0(size="sm", variant="outline-danger" @click="$emit('onRemove', id)")
       icon(name="times")
 
   div(v-if="!supports_period")
     b-alert.small.px-2.py-1(show variant="warning")
-      | This feature doesn't support the current time period.
+      | Ця функція не підтримує вибраний період часу.
 
   div(v-if="activityStore.buckets.loaded")
     // Check data prerequisites
     div(v-if="!has_prerequisites")
       b-alert.small.px-2.py-1(show variant="warning")
-        | This feature is missing data from a required watcher.
-        | You can find a list of all watchers in #[a(href="https://activitywatch.readthedocs.io/en/latest/watchers.html") the documentation].
+        | Для цієї функції не вистачає даних від потрібного трекера.
+        | Ви можете знайти список усіх трекерів у #[a(href="https://activitywatch.readthedocs.io/en/latest/watchers.html") документації].
 
     div(v-if="type == 'top_apps'")
       aw-summary(:fields="activityStore.window.top_apps",
@@ -184,71 +184,71 @@ export default {
     visualizations: function () {
       return {
         top_apps: {
-          title: 'Top Applications',
+          title: 'Топ програм',
           available: this.activityStore.window.available || this.activityStore.android.available,
         },
         top_titles: {
-          title: 'Top Window Titles',
+          title: 'Топ заголовків вікон',
           available: this.activityStore.window.available,
         },
         top_domains: {
-          title: 'Top Browser Domains',
+          title: 'Топ доменів (Браузер)',
           available: this.activityStore.browser.available,
         },
         top_urls: {
-          title: 'Top Browser URLs',
+          title: 'Топ URL-адрес (Браузер)',
           available: this.activityStore.browser.available,
         },
         top_browser_titles: {
-          title: 'Top Browser Titles',
+          title: 'Топ заголовків (Браузер)',
           available: this.activityStore.browser.available,
         },
         top_editor_files: {
-          title: 'Top Editor Files',
+          title: 'Топ файлів (Редактор)',
           available: this.activityStore.editor.available,
         },
         top_editor_languages: {
-          title: 'Top Editor Languages',
+          title: 'Топ мов програмування (Редактор)',
           available: this.activityStore.editor.available,
         },
         top_editor_projects: {
-          title: 'Top Editor Projects',
+          title: 'Топ проектів (Редактор)',
           available: this.activityStore.editor.available,
         },
         top_categories: {
-          title: 'Top Categories',
+          title: 'Топ категорій',
           available: this.activityStore.category.available,
         },
         category_tree: {
-          title: 'Category Tree',
+          title: 'Дерево категорій',
           available: this.activityStore.category.available,
         },
         category_sunburst: {
-          title: 'Category Sunburst',
+          title: 'Кругова діаграма категорій',
           available: this.activityStore.category.available,
         },
         timeline_barchart: {
-          title: 'Timeline (barchart)',
+          title: 'Хронологія (Гістограма)',
           available: true,
         },
         sunburst_clock: {
-          title: 'Sunburst clock',
+          title: 'Круговий годинник',
           available: this.activityStore.window.available && this.activityStore.active.available,
         },
         vis_timeline: {
-          title: 'Daily Timeline (Chronological)',
+          title: 'Денна хронологія',
           available: true,
         },
         custom_vis: {
-          title: 'Custom Visualization',
+          title: 'Користувацька візуалізація',
           available: true, // TODO: Implement
         },
         score: {
-          title: 'Score',
+          title: 'Оцінка продуктивності',
           available: this.activityStore.category.available,
         },
         top_stopwatches: {
-          title: 'Top Stopwatch Events',
+          title: 'Топ записів таймера',
           available: this.activityStore.stopwatch.available,
         },
       };

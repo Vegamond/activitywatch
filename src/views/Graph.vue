@@ -1,62 +1,62 @@
 <template lang="pug">
 div
-  h3 Graph
+  h3 Граф переходів
 
   b-alert(show variant="warning")
-    | This feature is still in early development. See PR #[a(href="https://github.com/ActivityWatch/aw-webui/pull/365") aw-webui#365] for more information.
+    | Ця функція знаходиться на ранній стадії розробки. Подробиці у PR #[a(href="https://github.com/ActivityWatch/aw-webui/pull/365") aw-webui#365].
 
-  | Displays a graph of categories and their transitions.
+  | Відображає граф категорій та переходів між ними.
 
   b-alert.mt-2(style="warning" show)
-    | This feature is still in early development.
+    | Ця функція все ще тестується.
 
   b-alert(v-if="error" show variant="danger")
     | {{error}}
 
   // Specify max category depth
-  b-form-group(label="Max category depth")
+  b-form-group(label="Максимальна глибина категорій")
     b-form-input(v-model="maxDepth" type="number" min="1")
 
   // Toggle to exclude uncategorized
-  b-form-group(label="Exclude uncategorized")
+  b-form-group(label="Виключити записи без категорії")
     b-form-checkbox(v-model="excludeUncategorized")
 
   div.d-flex
     span.mr-auto
     b-button(type="button", @click="generate()" variant="success")
       icon(name="search")
-      | Generate
+      | Згенерувати
 
   div.d-flex.mt-1
-    span.mr-auto.small(style="color: #666") Hostname: {{queryOptions.hostname}}
+    span.mr-auto.small(style="color: #666") Ім'я хоста: {{queryOptions.hostname}}
     b-button.border-0(size="sm", variant="outline-dark" @click="show_options = !show_options")
       span(v-if="!show_options")
-        | #[icon(name="angle-double-down")] Show options
+        | #[icon(name="angle-double-down")] Показати налаштування
       span(v-else)
-        | #[icon(name="angle-double-up")] Hide options
+        | #[icon(name="angle-double-up")] Приховати налаштування
 
   div(v-show="show_options")
-    h4 Options
+    h4 Налаштування
     aw-query-options(v-model="queryOptions")
 
   div(v-if="status == 'searching'")
-    div #[icon(name="spinner" pulse)] Searching...
+    div #[icon(name="spinner" pulse)] Пошук записів...
 
 
   div(v-if="events != null")
     hr
 
     div
-        | Found {{ events.length }} events in {{ queryTime / 1000 }} seconds
+        | Знайдено {{ events.length }} записів за {{ queryTime / 1000 }} сек.
 
     aw-force-graph(:data="graphdata")
 
     hr
 
     div
-      | Didn't find what you were looking for?
+      | Не знайшли те, що шукали?
       br
-      | Add a week to the search: #[b-button(size="sm" variant="outline-dark" @click="start = start.subtract(1, 'week'); search()") +1 week]
+      | Додати тиждень до пошуку: #[b-button(size="sm" variant="outline-dark" @click="start = start.subtract(1, 'week'); search()") +1 тиждень]
 </template>
 
 <style scoped lang="scss"></style>
@@ -110,7 +110,6 @@ export default {
       this.graphdata = this.generateGraphData(this.events);
     },
     fetchEvents: async function () {
-      // TODO: use full query (one per day/timeperiod) instead of canonicalEvents
       let query = canonicalEvents({
         bid_window: 'aw-watcher-window_' + this.queryOptions.hostname,
         bid_afk: 'aw-watcher-afk_' + this.queryOptions.hostname,
@@ -143,13 +142,8 @@ export default {
       return this.events;
     },
     generateGraphData: function (events) {
-      // generate graph data from events
-      // iterate through events, and count the number of category transitions
-      // for each category, add a node to the graphdata with the group of its parent category
-      // for each transition-pair, add a link to the graphdata with the number of transitions as weight
       const SEP = '>';
 
-      // copy all events, slice off category depth deeper than maxDepth
       events = events.map(e => {
         const $category = e.data.$category.slice(0, this.maxDepth);
         return { ...e, data: { ...e.data, $category } };
@@ -158,7 +152,7 @@ export default {
       const allCategories: Set<string> = new Set(
         events.map(e => e.data.$category).map(c => c.join(SEP))
       );
-      const groups = { Uncategorized: 0 };
+      const groups = { 'Без категорії': 0 };
 
       // Generate groups
       for (const category of allCategories) {
@@ -172,7 +166,6 @@ export default {
       const nodes = [];
       for (const category of allCategories) {
         const rootcat = category.split(SEP)[0];
-        // Size nodes depending on time spent
         const catTime = events
           .filter(e => e.data.$category.join(SEP) == category)
           .map(e => moment(e.timestamp).add(e.duration).diff(e.timestamp))

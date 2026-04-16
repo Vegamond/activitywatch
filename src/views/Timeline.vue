@@ -1,70 +1,71 @@
 <template lang="pug">
 div
-  h2 Timeline
+  h2 Хронологія
 
   input-timeinterval(v-model="daterange", :defaultDuration="timeintervalDefaultDuration", :maxDuration="maxDuration").mb-3
 
   // blocks
   div.d-inline-block.border.rounded.p-2.mr-2
-    | Events shown:  {{ num_events }}
+    | Відображено записів:  {{ num_events }}
   div.d-inline-block.border.rounded.p-2.mr-2
-    | Swimlanes:  
+    | Доріжки:  
     select(v-model="swimlane")
-      option(:value='null') None
-      option(value='category') Categories
-      option(value='bucketType') Bucket Specific
+      option(:value='null') Немає
+      option(value='category') Категорії
+      option(value='bucketType') За типом сховища
   details.d-inline-block.bg-light.small.border.rounded.mr-2.px-2
     summary.p-2
-      b Filters: {{ filter_summary }}
+      b Фільтри: {{ filter_summary }}
     div.p-2.bg-light
       table
         tr
           th.pt-2.pr-3
-            label Host:
+            label ПК (Хост):
           td
               select(v-model="filter_hostname")
-                option(:value='null') All
+                option(:value='null') Всі
                 option(v-for="host in hosts", :value="host") {{ host }}
         tr
           th.pt-2.pr-3
-            label Client:
+            label Клієнт:
           td
             select(v-model="filter_client")
-              option(:value='null') All
+              option(:value='null') Всі
               option(v-for="client in clients", :value="client") {{ client }}
-  div.d-inline-block.border.rounded.p-2.mr-2(v-if="num_events !== 0")
-    | Events shown: {{ num_events }}
-  b-alert.d-inline-block.p-2.mb-0.mt-2(v-if="num_events === 0", variant="warning", show)
-    | No events match selected criteria. Timeline is not updated.
-  div.float-right.small.text-muted.pt-3
         tr
           th.pt-2.pr-3
-            label Duration:
+            label Тривалість:
           td
             select(v-model="filter_duration")
-              option(:value='null') All
-              option(:value='2') 2+ secs
-              option(:value='5') 5+ secs
-              option(:value='10') 10+ secs
-              option(:value='30') 30+ sec
-              option(:value='1 * 60') 1+ mins
-              option(:value='2 * 60') 2+ mins
-              option(:value='3 * 60') 3+ mins
-              option(:value='10 * 60') 10+ mins
-              option(:value='30 * 60') 30+ mins
-              option(:value='1 * 60 * 60') 1+ hrs
-              option(:value='2 * 60 * 60') 2+ hrs
+              option(:value='null') Всі
+              option(:value='2') 2+ сек
+              option(:value='5') 5+ сек
+              option(:value='10') 10+ сек
+              option(:value='30') 30+ сек
+              option(:value='1 * 60') 1+ хв
+              option(:value='2 * 60') 2+ хв
+              option(:value='3 * 60') 3+ хв
+              option(:value='10 * 60') 10+ хв
+              option(:value='30 * 60') 30+ хв
+              option(:value='1 * 60 * 60') 1+ год
+              option(:value='2 * 60 * 60') 2+ год
+
+  div.d-inline-block.border.rounded.p-2.mr-2(v-if="num_events !== 0")
+    | Подій показано: {{ num_events }}
+  b-alert.d-inline-block.p-2.mb-0.mt-2(v-if="num_events === 0", variant="warning", show)
+    | Немає записів, що відповідають критеріям. Графік не оновлено.
+
   div(style="float: right; color: #999").d-inline-block.pt-3
-    | Drag to pan and scroll to zoom
+    | Перетягуйте для переміщення, прокручуйте для масштабування
 
   div(v-if="buckets !== null")
     div(style="clear: both")
     vis-timeline(:buckets="buckets", :showRowLabels='true', :queriedInterval="daterange", :swimlane="swimlane", :updateTimelineWindow='updateTimelineWindow')
 
-    aw-devonly(reason="Not ready for production, still experimenting")
+    aw-devonly(reason="Не готово для використання, в процесі тестування")
       aw-calendar(:buckets="buckets")
   div(v-else)
-    h1.aw-loading Loading...
+    h1.aw-loading Завантаження...
 </template>
 
 <script lang="ts">
@@ -95,7 +96,6 @@ export default {
       const settingsStore = useSettingsStore();
       return Number(settingsStore.durationDefault);
     },
-    // This does not match the chartData which is rendered in the timeline, as chartData excludes short events.
     num_events() {
       return _.sumBy(this.buckets, 'events.length');
     },
@@ -114,7 +114,7 @@ export default {
       if (desc.length > 0) {
         return desc.join(', ');
       }
-      return 'none';
+      return 'немає';
     },
   },
   watch: {

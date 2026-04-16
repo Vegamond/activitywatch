@@ -1,34 +1,34 @@
 <template lang="pug">
 div
-  h3 Search
+  h3 Пошук
 
   b-alert(style="warning" show)
-    | This feature is still in early development.
+    | Ця функція все ще знаходиться на стадії ранньої розробки.
 
   b-alert(v-if="error" show variant="danger")
     | {{error}}
 
   b-input-group(size="lg")
-    b-input(v-model="pattern" v-on:keyup.enter="search()" placeholder="Regex pattern to search for")
+    b-input(v-model="pattern" v-on:keyup.enter="search()" placeholder="Шаблон (регулярний вираз) для пошуку")
     b-input-group-append
       b-button(type="button", @click="search()" variant="success")
         icon(name="search")
-        | Search
+        | Пошук
 
   div.d-flex.mt-1
-    span.mr-auto.small(style="color: #666") Hostname: {{queryOptions.hostname}}
+    span.mr-auto.small(style="color: #666") Ім'я хоста: {{queryOptions.hostname}}
     b-button.border-0(size="sm", variant="outline-dark" @click="show_options = !show_options")
       span(v-if="!show_options")
-        | #[icon(name="angle-double-down")] Show options
+        | #[icon(name="angle-double-down")] Показати параметри
       span(v-else)
-        | #[icon(name="angle-double-up")] Hide options
+        | #[icon(name="angle-double-up")] Приховати параметри
 
   div(v-show="show_options")
-    h4 Options
+    h4 Параметри
     aw-query-options(v-model="queryOptions")
 
   div(v-if="status == 'searching'")
-    div #[icon(name="spinner" pulse)] Searching...
+    div #[icon(name="spinner" pulse)] Пошук записів...
 
   div(v-if="events != null")
     hr
@@ -36,9 +36,9 @@ div
     aw-selectable-eventview(:events="events")
 
     div
-      | Didn't find what you were looking for?
+      | Не знайшли те, що шукали?
       br
-      | Add a week to the search: #[b-button(size="sm" variant="outline-dark" @click="start = start.subtract(1, 'week'); search()") +1 week]
+      | Додати тиждень до пошуку: #[b-button(size="sm" variant="outline-dark" @click="start = start.subtract(1, 'week'); search()") +1 тиждень]
 </template>
 
 <script lang="ts">

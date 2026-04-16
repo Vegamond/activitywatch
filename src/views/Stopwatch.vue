@@ -1,37 +1,37 @@
 <template lang="pug">
 div
-  h2 Stopwatch
+  h2 Таймер
   p
-    | Using bucket: {{bucket_id}}
+    | Використовується сховище: {{bucket_id}}
 
   b-alert(show)
-    | This is an early experiment. Data entered here is not shown in the Activity view, yet.
+    | Це експериментальна функція. Дані, введені тут, поки що не відображаються у загальному вікні "Активність".
 
   b-input-group(size="lg")
-    b-input(v-model="label" placeholder="What are you working on?")
+    b-input(v-model="label" placeholder="Над чим ви зараз працюєте?")
     b-input-group-append
       b-button(@click="startTimer(label)", variant="success")
         icon(name="play")
-        | Start
+        | Запустити
 
   hr
 
   div(v-if="loading")
-    span.text-muted.center.aw-loading Loading...
+    span.text-muted.center.aw-loading Завантаження...
   div.row(v-else)
     div.col-md-12
-      h3 Running
+      h3 Активні таймери
       div(v-if="runningTimers.length > 0")
         div(v-for="e in runningTimers" :key="e.id")
           stopwatch-entry(:event="e", :bucket_id="bucket_id", :now="now",
             @delete="removeTimer", @update="updateTimer")
           hr(style="margin: 0")
       div(v-else)
-        span(style="color: #555") No stopwatch running
+        span(style="color: #555") Немає запущених таймерів
         hr
 
       div(v-if="stoppedTimers.length > 0")
-        h3.mt-4.mb-4 History
+        h3.mt-4.mb-4 Історія
         div(v-for="k in Object.keys(timersByDate).sort().reverse()")
           h5.mt-2.mb-1 {{ k }}
           div(v-for="e in timersByDate[k]" :key="e.id")
@@ -39,7 +39,7 @@ div
               @delete="removeTimer", @update="updateTimer", @new="startTimer(e.data.label)")
             hr(style="margin: 0")
       div(v-else)
-        span(style="color: #555") No history to show
+        span(style="color: #555") Історія порожня
         hr
 </template>
 
@@ -88,13 +88,10 @@ export default {
     },
   },
   mounted: async function () {
-    // TODO: List all possible timer buckets
-    //this.getBuckets();
-
     // Create default timer bucket
     await this.$aw.ensureBucket(this.bucket_id, 'general.stopwatch', 'unknown');
 
-    // TODO: Get all timer events
+    // Get all timer events
     await this.getEvents();
 
     setInterval(() => (this.now = moment()), 1000);
@@ -115,8 +112,6 @@ export default {
     updateTimer: async function (new_event) {
       const i = this.events.findIndex(e => e.id == new_event.id);
       if (i != -1) {
-        // This is needed instead of this.events[i] because insides of arrays
-        // are not reactive in Vue
         this.$set(this.events, i, new_event);
       } else {
         console.error(':(');

@@ -16,9 +16,6 @@ div#wrapper(v-if="loaded")
 import { useSettingsStore } from '~/stores/settings';
 import { useServerStore } from '~/stores/server';
 import { detectPreferredTheme } from '~/util/theme';
-// if vite is used, you can import css file as module
-//import darkCssUrl from '../static/dark.css?url';
-//import darkCssContent from '../static/dark.css?inline';
 
 export default {
   data: function () {
@@ -36,30 +33,22 @@ export default {
   },
 
   async beforeCreate() {
-    // Get Theme From LocalStorage
+    // Отримуємо тему з LocalStorage
     const settingsStore = useSettingsStore();
     await settingsStore.ensureLoaded();
     const theme = settingsStore.theme;
     const detectedTheme = theme === 'auto' ? detectPreferredTheme() : theme;
 
-    // Apply the dark theme if detected
+    // Застосовуємо темну тему, якщо її виявлено
     if (detectedTheme === 'dark') {
       const method: 'link' | 'style' = 'link';
 
       if (method === 'link') {
-        // Method 1: Create <link> Element
-        // Create Dark Theme Element
+        // Метод 1: Створення елемента <link>
         const themeLink = document.createElement('link');
-        themeLink.href = '/dark.css'; // darkCssUrl
+        themeLink.href = '/dark.css';
         themeLink.rel = 'stylesheet';
-        // Append Dark Theme Element
         document.querySelector('head').appendChild(themeLink);
-      } else {
-        // Not supported for Webpack due to not supporting ?inline import in a cross-compatible way (afaik)
-        // Method 2: Create <style> Element
-        //const style = document.createElement('style');
-        //style.innerHTML = darkCssContent;
-        //theme === 'dark' ? document.querySelector('head').appendChild(style) : '';
       }
     }
     this.loaded = true;

@@ -1,41 +1,35 @@
-<!--
-
-  NOTE: This file was copied from Activity.vue, could probably be refactored into something a lot better with less code duplication.
-
--->
-
 <template lang="pug">
 div
-  h3.mb-0 Trends for {{ timeperiod | friendlyperiod }}
+  h3.mb-0 Тренди за {{ timeperiod | friendlyperiod }}
 
   // Select a hostname from the ones available in the store
   b-input-group(size="sm")
     b-form-select(
       v-model="host"
-      label="Host"
+      label="Хост"
       :options="bucketsStore.hosts"
-      placeholder="Select a hostname")
+      placeholder="Виберіть ім'я хоста")
 
   div.mb-2
     ul.list-group.list-group-horizontal-md.mb-3(style="font-size: 0.9em; opacity: 0.7")
       li.list-group-item.pl-0.pr-3.py-0.border-0
-        | #[b Host:] {{ host }}
+        | #[b Хост:] {{ host }}
 
   b-alert(style="warning" show)
-    | This feature is still in early development.
+    | Ця функція все ще знаходиться на стадії ранньої розробки.
 
   div
     aw-timeline-barchart(:datasets="datasets" :height="100")
 
   div
     hr
-    h5 Options
+    h5 Параметри
 
     // TODO: Refactor options from Activity into component and reuse here
 
     aw-devonly
       b-btn(id="load-demo", @click="load_demo")
-        | Load demo data
+        | Завантажити демо-дані
 </template>
 
 <style lang="scss" scoped></style>

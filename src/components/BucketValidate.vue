@@ -1,18 +1,18 @@
 <template lang="pug">
 div
-  h3 Validate buckets
+  h3 Перевірка сховищ даних (Валідація)
   p.small
-    | This is a small tool to check the validity of your buckets and their events.
+    | Це невеликий інструмент для перевірки цілісності ваших сховищ та записів у них на наявність помилок.
 
   // Form
   b-row
     b-col
-      h4 Bucket
+      h4 Сховище
       b-form-select(v-model="bucket" :options="buckets" :disabled="buckets.length === 0")
       p.small
-        | Select the bucket to validate.
+        | Виберіть сховище для діагностики.
       p.small(v-if="events !== null")
-        | Events: {{ events.length }}
+        | Кількість записів: {{ events.length }}
 
   // Checks
   // check for duplicate events
@@ -21,15 +21,15 @@ div
       summary
         icon.mx-2(name="check", style="color: #0C0", v-if="duplicateEvents.length === 0")
         icon.mx-2(name="exclamation-triangle", style="color: #CC0", v-else)
-        | Duplicates: {{ duplicateEvents.length }}
+        | Дублікати: {{ duplicateEvents.length }}
       div.p-2
         p(v-if="duplicateEvents.length === 0")
-          | No duplicate events found.
+          | Дублікатів не знайдено.
         p(v-else)
-          | The following {{ duplicateEvents.length }} duplicates were found.
+          | Знайдено наступну кількість дублікатів: {{ duplicateEvents.length }}.
           ul.mt-2
             li(v-for="overlap in duplicateEvents")
-              | {{ overlap[0].start.toISOString() }} - (id: {{ overlap[0].event.id }} & {{ overlap[1].event.id }}): {{ JSON.stringify(overlap[0].data) }}
+              | {{ overlap[0].start.toISOString() }} - (id: {{ overlap[0].event.id }} та {{ overlap[1].event.id }}): {{ JSON.stringify(overlap[0].data) }}
 
   // check for overlapping events
   div(v-if="overlappingEvents !== null")
@@ -37,15 +37,15 @@ div
       summary
         icon.mx-2(name="check", style="color: #0C0", v-if="overlappingEvents.length === 0")
         icon.mx-2(name="exclamation-triangle", style="color: #CC0", v-else)
-        | Overlaps: {{ overlappingEvents.length }}x with a total duration of {{ overlapDuration / 1000 | friendlyduration }}
+        | Накладання часу: {{ overlappingEvents.length }} шт. із загальною тривалістю {{ overlapDuration / 1000 | friendlyduration }}
       div.p-2
         p(v-if="overlappingEvents.length === 0")
-          | No overlapping events found.
+          | Накладань часу між подіями не знайдено.
         p(v-else)
-          | The following {{ overlappingEvents.length }} overlaps were found.
+          | Знайдено {{ overlappingEvents.length }} випадків конфлікту (накладання) часу.
           br
           span(v-if="overlapDurationSameData > 0")
-            | Of these, {{ overlapDurationSameData / 1000 | friendlyduration }} are overlaps where the data is the same. These events could potentially be merged.
+            | З них {{ overlapDurationSameData / 1000 | friendlyduration }} — це час накладання абсолютно однакових даних. Такі події можна безпечно об'єднати.
           p.mt-2(v-for="event in overlappingEvents")
             ul
               li {{ event[0].start.toISOString() }}/{{ event[0].end.toISOString() }} - (id: {{ event[0].event.id }}): {{ JSON.stringify(event[0].event.data) }}
@@ -57,16 +57,15 @@ div
       summary
         icon.mx-2(name="check", style="color: #0C0", v-if="zeroDurationEvents.length === 0")
         icon.mx-2(name="info-circle", style="color: #09F", v-else)
-        | Zero-duration events: {{ zeroDurationEvents.length }}
+        | Записи з нульовою тривалістю: {{ zeroDurationEvents.length }}
       div.p-2
         p.ml-3(v-if="zeroDurationEvents.length === 0")
-          | No zero-duration events found.
+          | Помилкових записів з нульовою тривалістю не знайдено.
         p.ml-3(v-else)
-          | The following {{ zeroDurationEvents.length }} zero-duration events were found:
+          | Знайдено {{ zeroDurationEvents.length }} миттєвих записів (з нульовою тривалістю):
           ul.mt-2
             li(v-for="event in zeroDurationEvents")
               | {{ event.timestamp.toISOString() }}/{{ new Date(new Date(event.timestamp).valueOf() + 1000 * event.duration).toISOString() }} - (id: {{ event.id }}): {{ JSON.stringify(event.data) }}
-
 
   // TODO: check for events that are too long
 </template>

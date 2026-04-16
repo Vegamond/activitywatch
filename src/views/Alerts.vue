@@ -1,6 +1,6 @@
 <template lang="pug">
 div
-  h3 Alerts
+  h3 Сповіщення (Цілі)
 
   // TODO: Call this "goals" instead? (alerts is more general, but goals might fit the most common use better
   // TODO: Support 'less than' goals
@@ -8,7 +8,7 @@ div
   // TODO: Query from day start, not 24h ago
 
   b-alert(style="warning" show)
-    | This feature is still in early development.
+    | Ця функція все ще знаходиться на ранній стадії розробки.
 
   b-alert(v-if="error" show variant="danger")
     | {{error}}
@@ -17,39 +17,39 @@ div
     b-button.float-right(@click="deleteAlert(alert.name)" size="sm" variant="outline-danger")
       icon(name="trash")
 
-    div Goal name: {{ alert.name }}
-    div Category: {{ alert.category.join(" > ") }}
-    div Current: {{ alertTime(alert.category) | friendlyduration }} / {{alert.goal}} minutes
+    div Назва цілі: {{ alert.name }}
+    div Категорія: {{ alert.category.join(" > ") }}
+    div Поточний час: {{ alertTime(alert.category) | friendlyduration }} / {{alert.goal}} хвилин
       span(v-if="alertTime(alert.category) >= alert.goal")
         icon(name="check" style="color: #0C0")
       span(v-else)
         icon(name="times" color="#555")
 
   b-input-group.mt-3
-    b-btn(@click="check" variant="success") Check
+    b-btn(@click="check" variant="success") Перевірити
     b-input-group-append
-      b-form-checkbox.my-2.ml-3(v-model="autorefresh", @change="toggleAutoRefresh", switch) Toggle autorefresh every 10s
+      b-form-checkbox.my-2.ml-3(v-model="autorefresh", @change="toggleAutoRefresh", switch) Автоматичне оновлення кожні 10 сек.
 
   small(v-if="last_updated")
-    | Last updated: {{ last_updated }}
+    | Останнє оновлення: {{ last_updated }}
 
   hr
 
   div
-    h4 New alert
-    b-form-group(label="Name" label-cols-md=2)
+    h4 Нове сповіщення
+    b-form-group(label="Назва" label-cols-md=2)
       b-input(v-model="editing_alert.name")
-    b-form-group(label="Category" label-cols-md=2)
+    b-form-group(label="Категорія" label-cols-md=2)
       b-select(v-model="editing_alert.category")
         option(v-for="category in categories" :value="category.value") {{ category.text }}
-    b-form-group(label="Goal" label-cols-md=2)
-      b-input-group(append="minutes")
+    b-form-group(label="Ціль" label-cols-md=2)
+      b-input-group(append="хвилин")
         b-input(v-model="editing_alert.goal" type="number")
 
     div
       b-btn(@click="addAlert" variant="success")
         icon(name="plus")
-        | Add alert
+        | Додати сповіщення
 </template>
 
 <style scoped lang="scss"></style>
@@ -76,8 +76,8 @@ export default {
 
       // TODO: Support negative goals (avoid distractions)
       alerts: [
-        { name: 'Work', category: ['Work'], goal: 100 },
-        { name: 'Media', category: ['Media'], goal: 10 },
+        { name: 'Робота', category: ['Work'], goal: 100 },
+        { name: 'Медіа', category: ['Media'], goal: 10 },
       ],
       editing_alert: {},
 

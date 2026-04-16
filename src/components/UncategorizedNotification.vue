@@ -3,11 +3,11 @@ div
   // TODO: Add some way to disable this notification, probably by making the ratio threshold configurable
   b-alert.my-2(v-if="isVisible", variant="info", show)
     p.mb-0
-      | #[b High uncategorized time]
+      | #[b Багато нерозподіленого часу]
       br
-      | You have a total of {{ uncategorizedDuration[0] | friendlyduration }} uncategorized time,
-      | that's {{ Math.round(100 * uncategorizedDuration[0] / uncategorizedDuration[1]) }}% of all time today.
-      | You can address this by using the #[router-link(:to="{ path: '/settings/category-builder' }") Category Builder].
+      | Загалом у вас {{ uncategorizedDuration[0] | friendlyduration }} часу без категорії,
+      | що становить {{ Math.round(100 * uncategorizedDuration[0] / uncategorizedDuration[1]) }}% від усього записаного часу за сьогодні.
+      | Ви можете легко розподілити цей час за допомогою #[router-link(:to="{ path: '/settings/category-builder' }") Конструктора категорій].
 </template>
 
 <script lang="ts">

@@ -2,15 +2,15 @@
 div
   div
     b-alert(v-if="invalidDaterange", variant="warning", show)
-      | The selected date range is invalid. The second date must be greater or equal to the first date.
+      | Вибраний діапазон дат недійсний. Кінцева дата має бути більшою або дорівнювати початковій.
     b-alert(v-if="daterangeTooLong", variant="warning", show)
-      | The selected date range is too long. The maximum is {{ maxDuration/(24*60*60) }} days.
+      | Вибраний період занадто великий. Максимум — {{ maxDuration/(24*60*60) }} днів.
 
   div.d-flex.justify-content-between
     table
       tr
         td.pr-2
-          label.col-form-label.col-form-label-sm Show last
+          label.col-form-label.col-form-label-sm Показати за останні
         td(colspan=2)
           .btn-group(role="group")
             template(v-for="(dur, idx) in durations")
@@ -25,26 +25,26 @@ div
 
       tr
         td.pr-2
-          label.col-form-label.col-form-label-sm Show from
+          label.col-form-label.col-form-label-sm Режим вибору
         td
           select(id="mode", v-model="mode", @change="valueChanged")
-            option(value='last_duration') Last duration
-            option(value='range') Date range
+            option(value='last_duration') Проміжок часу
+            option(value='range') Діапазон дат
       tr(v-if="mode == 'last_duration'")
         th.pr-2
-          label(for="duration") Show last:
+          label(for="duration") Показати за:
         td
           select(id="duration", v-model="duration", @change="valueChanged")
-            option(:value="15*60") 15min
-            option(:value="30*60") 30min
-            option(:value="60*60") 1h
-            option(:value="2*60*60") 2h
-            option(:value="4*60*60") 4h
-            option(:value="6*60*60") 6h
-            option(:value="12*60*60") 12h
-            option(:value="24*60*60") 24h
+            option(:value="15*60") 15 хв
+            option(:value="30*60") 30 хв
+            option(:value="60*60") 1 год
+            option(:value="2*60*60") 2 год
+            option(:value="4*60*60") 4 год
+            option(:value="6*60*60") 6 год
+            option(:value="12*60*60") 12 год
+            option(:value="24*60*60") 24 год
       tr(v-if="mode == 'range'")
-        th.pr-2 Range:
+        th.pr-2 Період:
         td
           input(type="date", v-model="start")
           input(type="date", v-model="end")
@@ -53,15 +53,15 @@ div
             type="button",
             :disabled="invalidDaterange || emptyDaterange || daterangeTooLong",
             @click="applyRange"
-          ) Apply
+          ) Застосувати
 
     div.text-muted.d-none.d-md-block(style="text-align:right" v-if="showUpdate")
       b-button.mt-2.px-2(@click="refresh()", variant="outline-dark", size="sm", style="opacity: 0.7")
         icon(name="sync")
         span.d-none.d-md-inline
-          | Refresh
+          | Оновити
       div.mt-2.small(v-if="lastUpdate")
-        | Last update: #[time(:datetime="lastUpdate.format()") {{lastUpdate | friendlytime}}]
+        | Останнє оновлення: #[time(:datetime="lastUpdate.format()") {{lastUpdate | friendlytime}}]
 </template>
 
 <style scoped lang="scss">
@@ -99,16 +99,16 @@ export default {
       end: null,
       lastUpdate: null,
       durations: [
-        { seconds: 0.25 * 60 * 60, label: '&frac14;h' },
-        { seconds: 0.5 * 60 * 60, label: '&frac12;h' },
-        { seconds: 60 * 60, label: '1h' },
-        { seconds: 2 * 60 * 60, label: '2h' },
-        { seconds: 3 * 60 * 60, label: '3h' },
-        { seconds: 4 * 60 * 60, label: '4h' },
-        { seconds: 6 * 60 * 60, label: '6h' },
-        { seconds: 12 * 60 * 60, label: '12h' },
-        { seconds: 24 * 60 * 60, label: '24h' },
-        { seconds: 48 * 60 * 60, label: '48h' },
+        { seconds: 0.25 * 60 * 60, label: '&frac14; год' },
+        { seconds: 0.5 * 60 * 60, label: '&frac12; год' },
+        { seconds: 60 * 60, label: '1 год' },
+        { seconds: 2 * 60 * 60, label: '2 год' },
+        { seconds: 3 * 60 * 60, label: '3 год' },
+        { seconds: 4 * 60 * 60, label: '4 год' },
+        { seconds: 6 * 60 * 60, label: '6 год' },
+        { seconds: 12 * 60 * 60, label: '12 год' },
+        { seconds: 24 * 60 * 60, label: '24 год' },
+        { seconds: 48 * 60 * 60, label: '48 год' },
       ],
     };
   },
